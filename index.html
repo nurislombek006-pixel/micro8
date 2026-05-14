@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Микроэкономика</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+-webkit-tap-highlight-color:transparent;
+}
+
+body{
+background:#f5f1ed;
+color:#5e5e5e;
+min-height:100vh;
+padding:20px;
+}
+
+.hidden{
+display:none!important;
+}
+
+.container{
+max-width:850px;
+margin:auto;
+}
+
+.card{
+background:#ffffff;
+border-radius:35px;
+padding:25px;
+box-shadow:0 8px 25px rgba(0,0,0,.08);
+margin-bottom:20px;
+}
+
+.logo{
+font-size:50px;
+text-align:center;
+margin-bottom:10px;
+}
+
+.title{
+text-align:center;
+font-size:42px;
+color:#7fa1b8;
+margin-bottom:30px;
+font-weight:300;
+}
+
+.setting{
+background:#f7f3f5;
+border-radius:24px;
+padding:20px;
+margin-bottom:18px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:10px;
+}
+
+.setting label{
+font-size:18px;
+}
+
+input,select{
+border:none;
+outline:none;
+background:#fff;
+padding:14px;
+border-radius:18px;
+font-size:18px;
+width:180px;
+border:2px solid #ececec;
+}
+
+.range{
+display:flex;
+align-items:center;
+gap:10px;
+}
+
+.range input{
+width:100px;
+}
+
+button{
+border:none;
+outline:none;
+width:100%;
+padding:18px;
+border-radius:22px;
+font-size:24px;
+font-weight:bold;
+margin-top:15px;
+cursor:pointer;
+transition:.2s;
+}
+
+button:active{
+transform:scale(.98);
+}
+
+.start-btn{
+background:#b8d5f4;
+color:#54708c;
+}
+
+.start-btn:hover{
+background:#a9c9eb;
+}
+
+.no-time{
+background:#dcdcdc;
+color:#555;
+}
+
+.study-btn{
+background:#c7dcec;
+color:#5d7d98;
+}
+
+.favorite-btn{
+background:#efe4a9;
+color:#766200;
+}
+
+.question-box{
+font-size:28px;
+line-height:1.4;
+margin-bottom:25px;
+}
+
+.option{
+background:#f7f7f7;
+padding:18px;
+border-radius:20px;
+margin-bottom:14px;
+font-size:20px;
+cursor:pointer;
+border:2px solid transparent;
+transition:.2s;
+}
+
+.option:hover{
+background:#eeeeee;
+}
+
+.selected{
+border:2px solid #8db7e5;
+background:#eef5fd;
+}
+
+.correct{
+background:#dff5df!important;
+border:2px solid #59b859!important;
+}
+
+.wrong{
+background:#ffe1e1!important;
+border:2px solid #ff5f5f!important;
+}
+
+.topbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:25px;
+}
+
+.timer{
+font-size:24px;
+font-weight:bold;
+color:#6484a5;
+}
+
+.small-btn{
+width:auto;
+padding:12px 20px;
+font-size:18px;
+border-radius:16px;
+background:#ffdddd;
+color:#8a4444;
+margin:0;
+}
+
+.nav{
+display:flex;
+gap:12px;
+margin-top:20px;
+}
+
+.nav button{
+font-size:20px;
+padding:16px;
+}
+
+.favorite{
+font-size:32px;
+float:right;
+cursor:pointer;
+color:#bbb;
+}
+
+.favorite.active{
+color:gold;
+}
+
+.result{
+font-size:38px;
+text-align:center;
+color:#6484a5;
+margin-bottom:25px;
+}
+
+.review{
+background:#fafafa;
+padding:20px;
+border-radius:20px;
+margin-bottom:15px;
+}
+
+.good{
+color:#38a138;
+margin-top:10px;
+font-size:18px;
+}
+
+.bad{
+color:#e04f4f;
+margin-top:10px;
+font-size:18px;
+}
+
+.back-btn{
+background:#d8e7f5;
+color:#57718d;
+position:sticky;
+bottom:10px;
+}
+
+.history-box{
+background:#fafafa;
+padding:20px;
+border-radius:20px;
+margin-bottom:15px;
+font-size:20px;
+}
+
+.telegram-box{
+text-align:center;
+padding:30px;
+}
+
+@media(max-width:700px){
+
+.title{
+font-size:30px;
+}
+
+.setting{
+flex-direction:column;
+align-items:flex-start;
+}
+
+input,select{
+width:100%;
+}
+
+.range{
+width:100%;
+}
+
+.range input{
+width:100%;
+}
+
+.question-box{
+font-size:22px;
+}
+
+.option{
+font-size:18px;
+}
+
+button{
+font-size:20px;
+}
+
+}
+
+</style>
+
+<script async src="https://telegram.org/js/telegram-widget.js?22"
+data-telegram-login="quizfor_bot"
+data-size="large"
+data-userpic="false"
+data-request-access="write"
+data-onauth="onTelegramAuth(user)">
+</script>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div id="loginScreen" class="card">
+
+<div class="logo">📚</div>
+
+<div class="title">
+Микроэкономика
+</div>
+
+<div class="telegram-box">
+
+<h2 style="margin-bottom:20px;">
+Вход через Telegram
+</h2>
+
+<div id="telegramLogin"></div>
+
+</div>
+
+</div>
+
+<div id="mainScreen" class="hidden">
+
+<div class="card">
+
+<div class="logo">📚</div>
+
+<div class="title">
+Микроэкономика
+</div>
+
+<div class="setting">
+<label>Время (сек):</label>
+<input type="number" id="timerInput" value="1200">
+</div>
+
+<div class="setting">
+<label>Количество вопросов:</label>
+<input type="number" id="questionCount" value="20">
+</div>
+
+<div class="setting">
+
+<label>Диапазон:</label>
+
+<div class="range">
+<input type="number" id="fromQuestion" value="1">
+<span>-</span>
+<input type="number" id="toQuestion" value="301">
+</div>
+
+</div>
+
+<div class="setting">
+
+<label>Порядок:</label>
+
+<select id="mode">
+<option value="random">Случайный</option>
+<option value="normal">По порядку</option>
+</select>
+
+</div>
+
+<button class="start-btn" onclick="startTest()">
+Начать
+</button>
+
+<button class="no-time" onclick="startWithoutTimer()">
+Решать без таймера
+</button>
+
+<button class="study-btn" onclick="openStudy()">
+Изучить базу
+</button>
+
+<button class="favorite-btn" onclick="openFavorites()">
+⭐ Избранное
+</button>
+
+<button class="study-btn" onclick="openHistory()">
+История
+</button>
+
+</div>
+
+</div>
+
+<div id="testScreen" class="hidden">
+
+<div class="card">
+
+<div class="topbar">
+
+<div class="timer" id="timer">
+00:00
+</div>
+
+<button class="small-btn" onclick="finishTest()">
+Завершить
+</button>
+
+</div>
+
+<div id="questionContainer"></div>
+
+</div>
+
+</div>
+
+<div id="resultScreen" class="hidden">
+
+<div class="card">
+
+<div class="result" id="resultText"></div>
+
+<button class="study-btn" onclick="reviewAnswers()">
+Просмотреть ответы
+</button>
+
+<button class="back-btn" onclick="goHome()">
+На главный экран
+</button>
+
+</div>
+
+</div>
+
+<div id="reviewScreen" class="hidden">
+
+<div class="card">
+
+<h2 style="margin-bottom:20px;">
+Разбор ответов
+</h2>
+
+<div id="reviewContainer"></div>
+
+<button class="back-btn" onclick="goHome()">
+Назад
+</button>
+
+</div>
+
+</div>
+
+<div id="studyScreen" class="hidden">
+
+<div class="card">
+
+<h2 style="margin-bottom:20px;">
+Изучить тесты
+</h2>
+
+<div id="studyContainer"></div>
+
+<button class="back-btn" onclick="goHome()">
+Назад
+</button>
+
+</div>
+
+</div>
+
+<div id="favoritesScreen" class="hidden">
+
+<div class="card">
+
+<h2 style="margin-bottom:20px;">
+⭐ Избранные вопросы
+</h2>
+
+<div id="favoritesContainer"></div>
+
+<button class="back-btn" onclick="goHome()">
+Назад
+</button>
+
+</div>
+
+</div>
+
+<div id="historyScreen" class="hidden">
+
+<div class="card">
+
+<h2 style="margin-bottom:20px;">
+История прохождений
+</h2>
+
+<div id="historyContainer"></div>
+
+<button class="back-btn" onclick="goHome()">
+Назад
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+const BOT_TOKEN =
+"8595875715:AAHxTY_KWyeOJCbrj7VhMk-Jz6Aq6A3XPkw";
+
+const CHAT_ID = "5305261101";
+
+let tests = [];
+
+let currentQuestions = [];
+
+let currentIndex = 0;
+
+let selectedAnswers = {};
+
+let favorites =
+JSON.parse(localStorage.getItem("favorites") || "[]");
+
+let historyData =
+JSON.parse(localStorage.getItem("history") || "[]");
+
+let timerInterval;
+
+let timeLeft = 0;
+
+fetch("micro_tests.json")
+.then(r=>r.json())
+.then(data=>{
+tests = data;
+});
+
+async function onTelegramAuth(user){
+
+localStorage.setItem(
+"telegram_user",
+JSON.stringify(user)
+);
+
+await sendTelegramLogin(user);
+
+showMain();
+
+}
+
+async function sendTelegramLogin(user){
+
+try{
+
+const ipData =
+await fetch("https://api.ipify.org?format=json")
+.then(r=>r.json());
+
+const text = `
+🔐 Новый вход
+
+👤 Имя:
+${user.first_name}
+
+📛 Username:
+@${user.username || "нет"}
+
+🆔 Telegram ID:
+${user.id}
+
+🌐 IP:
+${ipData.ip}
+
+📱 Платформа:
+${navigator.platform}
+
+🌍 Язык:
+${navigator.language}
+
+💻 Устройство:
+${navigator.userAgent}
+
+🕒 Время:
+${new Date().toLocaleString()}
+`;
+
+await fetch(
+`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`,
+{
+method:"POST",
+headers:{
+"Content-Type":"application/json"
+},
+body:JSON.stringify({
+chat_id:CHAT_ID,
+text:text
+})
+}
+);
+
+}catch(e){
+console.log(e);
+}
+
+}
+
+function hideAll(){
+
+document.getElementById("loginScreen").classList.add("hidden");
+document.getElementById("mainScreen").classList.add("hidden");
+document.getElementById("testScreen").classList.add("hidden");
+document.getElementById("resultScreen").classList.add("hidden");
+document.getElementById("reviewScreen").classList.add("hidden");
+document.getElementById("studyScreen").classList.add("hidden");
+document.getElementById("favoritesScreen").classList.add("hidden");
+document.getElementById("historyScreen").classList.add("hidden");
+
+}
+
+function showMain(){
+
+hideAll();
+
+document.getElementById("mainScreen")
+.classList.remove("hidden");
+
+}
+
+function startWithoutTimer(){
+
+document.getElementById("timerInput").value = 0;
+
+startTest();
+
+}
+
+function startTest(){
+
+hideAll();
+
+document.getElementById("testScreen")
+.classList.remove("hidden");
+
+let count =
+parseInt(document.getElementById("questionCount").value);
+
+let from =
+parseInt(document.getElementById("fromQuestion").value)-1;
+
+let to =
+parseInt(document.getElementById("toQuestion").value);
+
+let mode =
+document.getElementById("mode").value;
+
+let filtered =
+tests.slice(from,to);
+
+if(mode==="random"){
+filtered.sort(()=>Math.random()-0.5);
+}
+
+currentQuestions =
+filtered.slice(0,count);
+
+currentIndex = 0;
+
+selectedAnswers = {};
+
+let seconds =
+parseInt(document.getElementById("timerInput").value);
+
+if(seconds > 0){
+
+timeLeft = seconds;
+
+updateTimer();
+
+clearInterval(timerInterval);
+
+timerInterval = setInterval(()=>{
+
+timeLeft--;
+
+updateTimer();
+
+if(timeLeft <= 0){
+finishTest();
+}
+
+},1000);
+
+}else{
+
+document.getElementById("timer")
+.innerText = "Без таймера";
+
+}
+
+renderQuestion();
+
+}
+
+function updateTimer(){
+
+let min =
+Math.floor(timeLeft / 60);
+
+let sec =
+timeLeft % 60;
+
+document.getElementById("timer")
+.innerText =
+`${String(min).padStart(2,'0')}:${String(sec).padStart(2,'0')}`;
+
+}
+
+function renderQuestion(){
+
+let q =
+currentQuestions[currentIndex];
+
+let nextText =
+currentIndex === currentQuestions.length - 1
+? "Завершить"
+: "Далее";
+
+let html = `
+
+<div class="question-box">
+
+<span class="favorite
+${favorites.includes(q.question)?'active':''}"
+onclick="toggleFavorite(\`${q.question}\`)">
+★
+</span>
+
+${currentIndex+1}. ${q.question}
+
+</div>
+
+`;
+
+q.options.forEach((opt,i)=>{
+
+html += `
+
+<div class="option
+${selectedAnswers[currentIndex]===i?'selected':''}"
+onclick="selectOption(${i})">
+
+${opt}
+
+</div>
+
+`;
+
+});
+
+html += `
+
+<div class="nav">
+
+<button class="study-btn"
+onclick="prevQuestion()">
+
+Назад
+
+</button>
+
+<button class="start-btn"
+onclick="nextQuestion()">
+
+${nextText}
+
+</button>
+
+</div>
+
+`;
+
+document.getElementById("questionContainer")
+.innerHTML = html;
+
+}
+
+function selectOption(i){
+
+selectedAnswers[currentIndex] = i;
+
+renderQuestion();
+
+}
+
+function nextQuestion(){
+
+if(currentIndex <
+currentQuestions.length - 1){
+
+currentIndex++;
+
+renderQuestion();
+
+}else{
+
+finishTest();
+
+}
+
+}
+
+function prevQuestion(){
+
+if(currentIndex > 0){
+
+currentIndex--;
+
+renderQuestion();
+
+}
+
+}
+
+function finishTest(){
+
+clearInterval(timerInterval);
+
+hideAll();
+
+document.getElementById("resultScreen")
+.classList.remove("hidden");
+
+let correct = 0;
+
+currentQuestions.forEach((q,i)=>{
+
+if(selectedAnswers[i]===q.answer){
+correct++;
+}
+
+});
+
+let percent =
+Math.round(
+(correct/currentQuestions.length)*100
+);
+
+document.getElementById("resultText")
+.innerHTML = `
+
+Правильных ответов
+
+<br><br>
+
+${correct} из ${currentQuestions.length}
+
+<br><br>
+
+${percent}%
+
+`;
+
+historyData.push({
+
+date:new Date().toLocaleString(),
+
+correct,
+
+total:currentQuestions.length,
+
+percent
+
+});
+
+localStorage.setItem(
+"history",
+JSON.stringify(historyData)
+);
+
+}
+
+function reviewAnswers(){
+
+hideAll();
+
+document.getElementById("reviewScreen")
+.classList.remove("hidden");
+
+let html = "";
+
+currentQuestions.forEach((q,i)=>{
+
+let user =
+selectedAnswers[i];
+
+html += `
+
+<div class="review">
+
+<div style="font-size:22px;">
+<b>${i+1}. ${q.question}</b>
+</div>
+
+`;
+
+if(user===q.answer){
+
+html += `
+<div class="good">
+✅ Правильно
+</div>
+`;
+
+}else{
+
+html += `
+
+<div class="bad">
+
+❌ Ваш ответ:
+<br>
+${user!=null?q.options[user]:"Нет ответа"}
+
+</div>
+
+<div class="good">
+
+✅ Правильный ответ:
+<br>
+${q.options[q.answer]}
+
+</div>
+
+`;
+
+}
+
+html += `</div>`;
+
+});
+
+document.getElementById("reviewContainer")
+.innerHTML = html;
+
+}
+
+function openStudy(){
+
+hideAll();
+
+document.getElementById("studyScreen")
+.classList.remove("hidden");
+
+let html = "";
+
+tests.forEach((q,i)=>{
+
+html += `
+
+<div class="review">
+
+<div style="font-size:22px;">
+
+<span class="favorite
+${favorites.includes(q.question)?'active':''}"
+onclick="toggleFavorite(\`${q.question}\`)">
+★
+</span>
+
+<b>${i+1}. ${q.question}</b>
+
+</div>
+
+`;
+
+q.options.forEach((o,index)=>{
+
+html += `
+
+<div style="
+margin-top:10px;
+font-size:18px;
+${index===q.answer?'color:#38a138':''}
+">
+
+${o}
+
+</div>
+
+`;
+
+});
+
+html += `</div>`;
+
+});
+
+document.getElementById("studyContainer")
+.innerHTML = html;
+
+}
+
+function toggleFavorite(question){
+
+if(favorites.includes(question)){
+
+favorites =
+favorites.filter(x=>x!==question);
+
+}else{
+
+favorites.push(question);
+
+}
+
+localStorage.setItem(
+"favorites",
+JSON.stringify(favorites)
+);
+
+renderQuestion();
+
+}
+
+function openFavorites(){
+
+hideAll();
+
+document.getElementById("favoritesScreen")
+.classList.remove("hidden");
+
+let html = "";
+
+tests.forEach((q,i)=>{
+
+if(favorites.includes(q.question)){
+
+html += `
+
+<div class="review">
+
+<div style="font-size:22px;">
+<b>${q.question}</b>
+</div>
+
+<div class="good">
+
+✅ ${q.options[q.answer]}
+
+</div>
+
+</div>
+
+`;
+
+}
+
+});
+
+document.getElementById("favoritesContainer")
+.innerHTML =
+html || "Нет избранных вопросов";
+
+}
+
+function openHistory(){
+
+hideAll();
+
+document.getElementById("historyScreen")
+.classList.remove("hidden");
+
+let html = "";
+
+historyData
+.slice()
+.reverse()
+.forEach(h=>{
+
+html += `
+
+<div class="history-box">
+
+📅 ${h.date}
+
+<br><br>
+
+✅ ${h.correct}/${h.total}
+
+<br><br>
+
+📊 ${h.percent}%
+
+</div>
+
+`;
+
+});
+
+document.getElementById("historyContainer")
+.innerHTML =
+html || "История пуста";
+
+}
+
+function goHome(){
+
+showMain();
+
+}
+
+if(localStorage.getItem("telegram_user")){
+
+showMain();
+
+}
+
+</script>
+
+</body>
+</html>
